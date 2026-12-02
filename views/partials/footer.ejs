@@ -1,0 +1,28 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="/"><img src="<%= site.logo %>" alt="Curran Landscaping LLC logo" width="64" height="64" loading="lazy"><span class="brand-txt"><b>Curran</b><small>Landscaping LLC</small></span></a>
+      <p><%= site.tagline %> Owner-operated out of Bourne, Massachusetts.</p>
+      <a class="foot-phone" href="<%= site.phoneHref %>"><%= site.phone %></a>
+      <p class="muted"><%= site.hours %> · <a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+      <a class="fb" href="<%= site.facebook %>" rel="noopener" target="_blank" aria-label="Curran Landscaping on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg> Follow our projects</a>
+    </div>
+    <div><p class="foot-h">Hardscaping</p><% services.filter(s => s.group === 'Hardscaping').forEach(s => { %><a href="/services/<%= s.slug %>"><%= s.name %></a><% }) %></div>
+    <div><p class="foot-h">Lawns &amp; Landscapes</p><% services.filter(s => s.group !== 'Hardscaping').forEach(s => { %><a href="/services/<%= s.slug %>"><%= s.name %></a><% }) %></div>
+    <div><p class="foot-h">Service Areas</p><% towns.forEach(t => { %><a href="/service-areas/<%= t.slug %>"><%= t.name %>, MA</a><% }) %></div>
+  </div>
+  <div class="wrap foot-bot">
+    <span>© <%= year %> Curran Landscaping LLC · Bourne, MA</span>
+    <span><a href="/gallery">Our Work</a> · <a href="/about">About</a> · <a href="/contact">Free Estimate</a> · <a href="/privacy-policy">Privacy</a></span>
+  </div>
+</footer>
+<div class="mobile-bar">
+  <a href="<%= site.phoneHref %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Call</a>
+  <a href="<%= site.sms %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H7l-3 3z"/></svg>Text</a>
+  <a class="mb-cta" href="/contact">Free Estimate</a>
+</div>
+<div class="lightbox" data-lightbox hidden><button class="lb-close" aria-label="Close">×</button><button class="lb-prev" aria-label="Previous">‹</button><img alt=""><p class="lb-cap"></p><button class="lb-next" aria-label="Next">›</button></div>
+<script src="/js/site.js?v=<%= assetVersion %>" defer></script>
+</body>
+</html>

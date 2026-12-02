@@ -1,0 +1,166 @@
+<%- include('partials/head', { bodyClass: 'home' }) %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-media">
+    <%- include('partials/img', { k: 'pea-stone-fire-pit-patio-cobblestone-border', sizes: '100vw', eager: true, cls: 'kenburns' }) %>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow light"><span class="dot"></span> Bourne, MA · Upper Cape &amp; South Shore</p>
+      <h1>Outdoor spaces built to <em>outlast</em> the Cape winters.</h1>
+      <p class="hero-sub">Paver patios, fire pits, granite steps, retaining walls, new lawns and plantings — designed and built by one owner-operated crew that sweats the details below the surface.</p>
+      <div class="btn-row">
+        <a class="btn btn-lime btn-lg" href="/contact">Get a free estimate</a>
+        <a class="btn btn-ghost btn-lg" href="/gallery">See our work</a>
+      </div>
+      <ul class="hero-proof">
+        <li><b>★★★★★</b><span>Rated by local homeowners</span></li>
+        <li><b>Owner on site</b><span>David Curran on every job</span></li>
+        <li><b>Bourne-based</b><span>Minutes from your project</span></li>
+      </ul>
+    </div>
+    <div class="hero-card reveal">
+      <p class="hc-title">Get a free estimate</p>
+      <p class="hc-sub">Tell us what you need — we’ll call you back, usually the same day.</p>
+      <%- include('partials/lead-form', { compact: true }) %>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#intro" aria-label="Scroll down"><span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <% for (let r = 0; r < 2; r++) { services.forEach(s => { %><span><%= s.name %></span><i>✦</i><% }) } %>
+</div></div>
+
+<section class="section intro" id="intro">
+  <div class="wrap split">
+    <div class="split-media reveal">
+      <div class="stack">
+        <%- include('partials/img', { k: 'granite-steps-paver-patio-fire-pit', sizes: '(max-width: 900px) 70vw, 30vw', cls: 'stack-a' }) %>
+        <%- include('partials/img', { k: 'sod-installation-backyard-skid-steer', sizes: '(max-width: 900px) 50vw, 20vw', cls: 'stack-b' }) %>
+      </div>
+      <div class="badge-round"><b>Built</b><span>right the first time</span></div>
+    </div>
+    <div class="split-copy reveal">
+      <p class="eyebrow">Landscape construction, done properly</p>
+      <h2>The part you don’t see is why it still looks this good in five years.</h2>
+      <p>Anyone can lay pavers on sand and roll out sod on a weekend. What separates a yard that holds up on Cape Cod is what happens underneath — excavation to firm ground, compacted gravel in lifts, real loam on sandy lots, and grading that sends water away from your house.</p>
+      <p>Curran Landscaping is a Bourne-based, owner-operated company. David Curran is on site, the crew shows up with the right equipment, and the job is left cleaner than we found it.</p>
+      <ul class="checks">
+        <li>Excavated, compacted bases under every patio, walk and wall</li>
+        <li>Screened loam and proper soil prep before every lawn</li>
+        <li>Compact track loader that fits through most gates</li>
+        <li>Clear written estimates — no surprise line items</li>
+      </ul>
+      <a class="link-arrow" href="/about">Meet the crew →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section services-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">What we build</p><h2>Hardscapes, lawns &amp; landscapes — under one roof</h2></div>
+      <a class="btn btn-outline" href="/services">All services</a>
+    </div>
+    <div class="svc-grid">
+      <% services.forEach((s, i) => { %>
+      <a class="svc-card reveal<%= i < 2 ? ' wide' : '' %>" href="/services/<%= s.slug %>">
+        <div class="svc-img"><%- include('partials/img', { k: s.hero, sizes: i < 2 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw' }) %></div>
+        <div class="svc-body">
+          <%- include('partials/svc-icon', { name: s.icon }) %>
+          <h3><%= s.name %></h3>
+          <p><%= s.short %></p>
+          <span class="more">Learn more →</span>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="film">
+  <video class="film-video" autoplay muted loop playsinline preload="metadata" poster="<%= img('dusk-sod-backyard-lights').src %>" aria-label="Video walk-through of a new sod backyard at dusk">
+    <source src="<%= site.video %>" type="video/mp4">
+  </video>
+  <div class="film-shade"></div>
+  <div class="wrap film-copy reveal">
+    <p class="eyebrow light">On the job</p>
+    <h2>From bare dirt to a backyard the kids can actually use.</h2>
+    <p>Regraded, loamed and sodded — then lit up for the first summer night. This is the kind of turnaround our crew delivers every week.</p>
+    <a class="btn btn-lime" href="/services/sod-installation">Sod installation →</a>
+  </div>
+</section>
+
+<section class="section work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Recent projects</p><h2>Real work, real Cape Cod yards</h2></div>
+      <a class="btn btn-outline" href="/gallery">Full gallery</a>
+    </div>
+    <div class="mosaic" data-gallery>
+      <% ['paver-patio-fire-pit-overhead-deck','curved-paver-walkway-fire-pit-patio','pea-stone-fire-pit-patio-cobblestone-border','cul-de-sac-island-mulch-bed-finished','charcoal-paver-patio-deck-steps','new-sod-lawn-backyard-installation','outdoor-shower-paver-pad-pea-stone'].forEach((k, i) => { const im = img(k); %>
+      <button class="m-item m<%= i %> reveal" data-full="<%= im.src %>" data-cap="<%= im.alt %>">
+        <%- include('partials/img', { k, sizes: '(max-width: 760px) 100vw, 40vw' }) %>
+        <span class="m-cap"><%= im.alt %></span>
+      </button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section process">
+  <div class="wrap">
+    <div class="sec-head center reveal"><p class="eyebrow">How it works</p><h2>Simple from the first call to the final rake-out</h2></div>
+    <ol class="steps">
+      <li class="reveal"><span class="n">01</span><h3>Call or send a request</h3><p>Tell us what you are thinking — a photo or two helps. We reply quickly, usually the same business day.</p></li>
+      <li class="reveal"><span class="n">02</span><h3>Walk the property</h3><p>David meets you on site, measures, checks grade and drainage, and talks through materials and options.</p></li>
+      <li class="reveal"><span class="n">03</span><h3>Clear written estimate</h3><p>You get a detailed price and a realistic start date. No pressure, no vague allowances.</p></li>
+      <li class="reveal"><span class="n">04</span><h3>Build &amp; clean up</h3><p>Our crew builds it right, keeps you posted, and leaves the property spotless with care instructions.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section progress-sec">
+  <div class="wrap split rev">
+    <div class="split-copy reveal">
+      <p class="eyebrow">Start to finish</p>
+      <h2>Regraded, planted and mulched — start to finish.</h2>
+      <p>We regraded this cul-de-sac island, laid out ornamental grasses around the existing evergreen, then planted, edged and finished it with dark mulch — a neighborhood centerpiece instead of an eyesore.</p>
+      <a class="link-arrow" href="/services/planting-mulch-beds">Planting &amp; mulch beds →</a>
+    </div>
+    <div class="ba reveal">
+      <figure><%- include('partials/img', { k: 'cul-de-sac-island-planting-ornamental-grasses', sizes: '(max-width: 900px) 50vw, 25vw' }) %><figcaption>During</figcaption></figure>
+      <figure><%- include('partials/img', { k: 'cul-de-sac-island-mulch-bed-finished', sizes: '(max-width: 900px) 50vw, 25vw' }) %><figcaption>Finished</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/reviews') %>
+
+<section class="section areas-sec">
+  <div class="wrap split">
+    <div class="split-copy reveal">
+      <p class="eyebrow">Service area</p>
+      <h2>Based in Bourne. Building across the Upper Cape &amp; South Shore.</h2>
+      <p>Our shop is right by the canal, so we are minutes from Sandwich, Falmouth, Mashpee and Wareham and a short drive to Barnstable, Plymouth and the South Coast.</p>
+      <div class="town-chips">
+        <% towns.forEach(t => { %><a href="/service-areas/<%= t.slug %>"><%= t.name %></a><% }) %>
+      </div>
+    </div>
+    <div class="map-card reveal">
+      <iframe title="Curran Landscaping service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bourne,+MA&z=9&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section faq-sec">
+  <div class="wrap narrow">
+    <div class="sec-head center reveal"><p class="eyebrow">Questions</p><h2>Good to know before we start</h2></div>
+    <%- include('partials/faq', { faqs: homeFaqs }) %>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

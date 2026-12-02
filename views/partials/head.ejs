@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= title %></title>
+<meta name="description" content="<%= description %>">
+<link rel="canonical" href="<%= site.url + (canonical === '/' ? '' : canonical) %>">
+<% if (noindex) { %><meta name="robots" content="noindex, follow"><% } %>
+<meta name="theme-color" content="#0e1a12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= site.name %>">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= site.url + canonical %>">
+<meta property="og:image" content="<%= ogImage ? (ogImage.startsWith('http') ? ogImage : site.url + ogImage) : site.url + '/img/work/pea-stone-fire-pit-patio-cobblestone-border-1800.webp' %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-MA"><meta name="geo.placename" content="Bourne">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<%= site.logo %>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.leadconnectorhq.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>">
+<script type="application/ld+json"><%- JSON.stringify(schema) %></script>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<a class="skip" href="#main">Skip to content</a>

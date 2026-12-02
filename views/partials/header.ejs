@@ -1,0 +1,45 @@
+<div class="topbar"><div class="wrap topbar-in">
+  <span>Serving Bourne, Falmouth, Sandwich, Mashpee &amp; the Upper Cape</span>
+  <span class="tb-right"><span class="dot"></span> Free estimates · Call or text <a href="<%= site.phoneHref %>"><%= site.phone %></a></span>
+</div></div>
+<header class="site-header" data-header>
+  <div class="wrap hdr">
+    <a class="brand" href="/" aria-label="Curran Landscaping home">
+      <img src="<%= site.logo %>" alt="" width="46" height="46">
+      <span class="brand-txt"><b>Curran</b><small>Landscaping LLC</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li class="has-menu"><a href="/services">Services <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></a>
+          <div class="mega">
+            <% ['Hardscaping', 'Lawns', 'Landscapes'].forEach(g => { %>
+            <div class="mega-col"><p><%= g %></p>
+              <% services.filter(s => s.group === g).forEach(s => { %><a href="/services/<%= s.slug %>"><%= s.name %></a><% }) %>
+            </div>
+            <% }) %>
+            <a class="mega-feature" href="/gallery">
+              <%- include('img', { k: 'paver-patio-fire-pit-overhead-deck', sizes: '260px' }) %>
+              <span>See our recent work →</span>
+            </a>
+          </div>
+        </li>
+        <li class="has-menu"><a href="/service-areas">Service Areas <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></a>
+          <div class="mega mega-sm">
+            <div class="mega-col cols2"><p>Towns we serve</p>
+              <% towns.forEach(t => { %><a href="/service-areas/<%= t.slug %>"><%= t.name %>, MA</a><% }) %>
+            </div>
+          </div>
+        </li>
+        <li><a href="/gallery">Our Work</a></li>
+        <li><a href="/about">About</a></li>
+        <li class="nav-mobile-only"><a href="/contact">Free Estimate</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-cta">
+      <a class="hdr-phone" href="<%= site.phoneHref %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span><small>Call or text</small><%= site.phone %></span></a>
+      <a class="btn btn-lime btn-sm" href="/contact">Free Estimate</a>
+      <button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">

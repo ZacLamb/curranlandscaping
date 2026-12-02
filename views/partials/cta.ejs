@@ -1,0 +1,12 @@
+<section class="cta-band">
+  <div class="cta-bg"><%- include('img', { k: typeof ctaImg !== 'undefined' ? ctaImg : 'paver-patio-round-fire-pit', sizes: '100vw' }) %></div>
+  <div class="wrap cta-inner reveal">
+    <p class="eyebrow light">Free on-site estimates</p>
+    <h2><%= typeof ctaTitle !== 'undefined' ? ctaTitle : 'Let’s build the yard you keep picturing.' %></h2>
+    <p>Tell us what you have in mind. David will walk the property, talk through options and give you a clear, written price.</p>
+    <div class="btn-row">
+      <a class="btn btn-lime" href="/contact<%= typeof ctaQuery !== 'undefined' ? ctaQuery : '' %>">Get my free estimate</a>
+      <a class="btn btn-ghost" href="<%= site.phoneHref %>">Call <%= site.phone %></a>
+    </div>
+  </div>
+</section>

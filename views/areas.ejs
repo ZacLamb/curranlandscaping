@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: 'curran-landscaping-fleet-bourne-ma', eyebrow: 'Service areas', h1: 'Landscaping across the <em>Upper Cape</em> &amp; South Shore', sub: 'Based in Bourne, minutes from the canal. Here are the towns we build in every week.' }) %>
+<section class="section">
+  <div class="wrap">
+    <div class="area-grid">
+      <% towns.forEach(t => { %>
+      <a class="area-card reveal" href="/service-areas/<%= t.slug %>">
+        <div class="area-img"><%- include('partials/img', { k: t.hero, sizes: '(max-width: 760px) 100vw, 33vw' }) %></div>
+        <div class="area-body"><h2><%= t.name %>, MA<% if (t.home) { %> <span class="tag">Home base</span><% } %></h2><p><%= t.villages.slice(0, 4).join(' · ') %></p><span class="more">Landscaping in <%= t.name %> →</span></div>
+      </a>
+      <% }) %>
+    </div>
+    <div class="note-card reveal"><h2>Don’t see your town?</h2><p>We take on projects throughout Cape Cod and Southeastern Massachusetts. Call <a href="<%= site.phoneHref %>"><%= site.phone %></a> or send a request with your address.</p></div>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

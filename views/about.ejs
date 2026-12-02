@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: 'curran-landscaping-fleet-bourne-ma', eyebrow: 'About us', h1: 'A Bourne crew that builds it <em>like it’s our own</em> yard.', sub: 'Owner-operated. Fully equipped. Obsessed with the details underneath.' }) %>
+<section class="section">
+  <div class="wrap split">
+    <div class="split-media reveal"><div class="portrait"><%- include('partials/img', { k: 'owner-david-curran', sizes: '(max-width: 900px) 100vw, 45vw' }) %></div></div>
+    <div class="split-copy reveal">
+      <p class="eyebrow">Meet the owner</p>
+      <h2>David Curran</h2>
+      <p>Curran Landscaping LLC is based in Bourne, Massachusetts and led by owner David Curran. The company specializes in the heavy lifting of landscaping — grading, lawn installation, stonework and custom patios — along with the planting and finishing touches that make a property feel complete.</p>
+      <p>We work for homeowners and year-round property managers across the Upper Cape and South Shore. Our approach is simple: show up when we say we will, communicate clearly, build every project on a proper foundation and leave the site cleaner than we found it.</p>
+      <p>When you call, you talk to David. When we walk your property, it is David giving you the estimate. And when the crew is on site, he is there making sure it is done right.</p>
+      <div class="btn-row"><a class="btn btn-lime" href="/contact">Get a free estimate</a><a class="btn btn-outline" href="<%= site.phoneHref %>"><%= site.phone %></a></div>
+    </div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head center reveal"><p class="eyebrow">What we stand for</p><h2>Why homeowners call Curran</h2></div>
+    <div class="values">
+      <div class="value reveal"><%- include('partials/svc-icon', { name: 'wall' }) %><h3>Foundations first</h3><p>Excavated, compacted bases and real loam. The work you can’t see is the reason it lasts.</p></div>
+      <div class="value reveal"><%- include('partials/svc-icon', { name: 'grade' }) %><h3>The right equipment</h3><p>Dump truck, trailers and a compact track loader that fits most gates — so jobs move fast and neatly.</p></div>
+      <div class="value reveal"><%- include('partials/svc-icon', { name: 'design' }) %><h3>Straight answers</h3><p>Clear written estimates, honest timelines and recommendations that fit your budget.</p></div>
+      <div class="value reveal"><%- include('partials/svc-icon', { name: 'leaf' }) %><h3>Clean jobsites</h3><p>We protect your lawn and driveway, clean up every day and leave the property better than we found it.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="photo-grid" data-gallery>
+      <% ['sod-installation-backyard-skid-steer','truck-trailer-lawn','paver-patio-granite-steps-loam-grading'].forEach(k => { const im = img(k); %><button class="p-item reveal" data-full="<%= im.src %>" data-cap="<%= im.alt %>"><%- include('partials/img', { k, sizes: '(max-width: 760px) 100vw, 33vw' }) %></button><% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/reviews') %>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

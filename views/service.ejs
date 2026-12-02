@@ -1,0 +1,57 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: s.hero, eyebrow: s.group + ' · Bourne & Cape Cod', h1: s.title, sub: s.short, q: '?service=' + s.slug }) %>
+
+<section class="section">
+  <div class="wrap content-grid">
+    <article class="prose reveal">
+      <p class="lead"><%= s.lead %></p>
+      <% s.body.forEach(p => { %><p><%= p %></p><% }) %>
+      <h2>What’s included</h2>
+      <ul class="checks two"><% s.includes.forEach(x => { %><li><%= x %></li><% }) %></ul>
+      <h2>Materials we work with</h2>
+      <div class="pill-row"><% s.materials.forEach(m => { %><span class="pill"><%= m %></span><% }) %></div>
+    </article>
+    <aside class="side">
+      <div class="side-card sticky">
+        <p class="hc-title">Free <%= s.name.toLowerCase() %> estimate</p>
+        <p class="hc-sub">Send a few details and we’ll set up a time to see the property.</p>
+        <%- include('partials/lead-form', { compact: true, preService: s.slug }) %>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">Project photos</p><h2><%= s.name %> by Curran Landscaping</h2></div><a class="btn btn-outline" href="/gallery">Full gallery</a></div>
+    <div class="photo-grid" data-gallery>
+      <% s.gallery.forEach(k => { const im = img(k); %>
+      <button class="p-item reveal" data-full="<%= im.src %>" data-cap="<%= im.alt %>"><%- include('partials/img', { k, sizes: '(max-width: 760px) 50vw, 33vw' }) %></button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap content-grid">
+    <div class="reveal">
+      <p class="eyebrow">FAQ</p><h2><%= s.name %> questions</h2>
+      <%- include('partials/faq', { faqs: s.faqs }) %>
+    </div>
+    <aside class="side">
+      <div class="side-card">
+        <p class="foot-h">Where we offer <%= s.name.toLowerCase() %></p>
+        <div class="town-chips small">
+          <% towns.forEach(t => { const combo = t.popular.includes(s.slug); %><a href="/service-areas/<%= t.slug %><%= combo ? '/' + s.slug : '' %>"><%= t.name %></a><% }) %>
+        </div>
+        <p class="foot-h" style="margin-top:24px">Related services</p>
+        <% s.related.forEach(r => { const x = svcBySlug[r]; %><a class="rel-link" href="/services/<%= x.slug %>"><%= x.name %> →</a><% }) %>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/reviews') %>
+<%- include('partials/cta', { ctaImg: s.gallery[1] || s.hero, ctaTitle: 'Ready to talk ' + s.name.toLowerCase() + '?', ctaQuery: '?service=' + s.slug }) %>
+<%- include('partials/footer') %>

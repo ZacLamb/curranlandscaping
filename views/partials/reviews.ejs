@@ -1,0 +1,17 @@
+<section class="section reviews dark">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Client reviews</p>
+      <h2>Neighbors who’d hire us again</h2>
+    </div>
+    <div class="review-grid">
+      <% site.reviews.forEach(r => { %>
+      <figure class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“<%= r.text %>”</blockquote>
+        <figcaption><strong><%= r.name %></strong><span><%= r.town %>, MA · <%= r.service %></span></figcaption>
+      </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>

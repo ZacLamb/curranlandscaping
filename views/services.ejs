@@ -1,0 +1,23 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: 'paver-patio-round-fire-pit', eyebrow: 'Services', h1: 'Landscape construction for <em>Cape Cod</em> homes', sub: 'Ten services, one crew. From the base under your patio to the mulch on your beds, we build every part of the yard.' }) %>
+<% ['Hardscaping', 'Lawns', 'Landscapes'].forEach(g => { %>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow"><%= g %></p><h2><%= g === 'Hardscaping' ? 'Patios, walls, steps & outdoor living' : g === 'Lawns' ? 'New lawns that actually take' : 'Plantings, design & seasonal care' %></h2></div></div>
+    <div class="svc-list">
+      <% services.filter(s => s.group === g).forEach(s => { %>
+      <a class="svc-row reveal" href="/services/<%= s.slug %>">
+        <div class="svc-row-img"><%- include('partials/img', { k: s.hero, sizes: '(max-width: 760px) 100vw, 40vw' }) %></div>
+        <div class="svc-row-body"><%- include('partials/svc-icon', { name: s.icon }) %><h3><%= s.name %></h3><p><%= s.short %></p>
+          <ul class="mini-list"><% s.includes.slice(0, 4).forEach(x => { %><li><%= x %></li><% }) %></ul>
+          <span class="more">Explore <%= s.name.toLowerCase() %> →</span></div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% }) %>
+<%- include('partials/reviews') %>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

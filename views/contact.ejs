@@ -1,0 +1,24 @@
+<%- include('partials/head', { bodyClass: 'contact-page' }) %>
+<%- include('partials/header') %>
+<section class="contact-hero">
+  <div class="ph-media"><%- include('partials/img', { k: 'pea-stone-fire-pit-patio-cobblestone-border', sizes: '100vw', eager: true }) %></div>
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <%- include('partials/crumbs') %>
+      <p class="eyebrow light">Free estimate</p>
+      <h1>Tell us about your <em>project</em>.</h1>
+      <p class="ph-sub">Fill out the form and David will get back to you — usually the same business day — to set up a time to walk the property.</p>
+      <ul class="contact-list">
+        <li><span>Call or text</span><a href="<%= site.phoneHref %>"><%= site.phone %></a></li>
+        <li><span>Email</span><a href="mailto:<%= site.email %>"><%= site.email %></a></li>
+        <li><span>Hours</span><b><%= site.hours %></b></li>
+        <li><span>Based in</span><b>Bourne, Massachusetts</b></li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <%- include('partials/lead-form') %>
+    </div>
+  </div>
+</section>
+<%- include('partials/reviews') %>
+<%- include('partials/footer') %>

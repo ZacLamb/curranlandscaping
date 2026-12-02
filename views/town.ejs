@@ -1,0 +1,50 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: t.hero, eyebrow: t.county + (t.home ? ' · Our home base' : ''), h1: 'Landscaping &amp; Hardscaping in <em>' + t.name + ', MA</em>', sub: 'Patios, fire pits, walls, granite steps, grading, sod and plantings for ' + t.name + ' homes — ' + t.villages.slice(0, 4).join(', ') + ' and beyond.', q: '?town=' + t.slug }) %>
+
+<section class="section">
+  <div class="wrap content-grid">
+    <article class="prose reveal">
+      <p class="lead"><%= t.intro %></p>
+      <% t.local.forEach(p => { %><p><%= p %></p><% }) %>
+      <h2>Most requested in <%= t.name %></h2>
+      <div class="combo-cards">
+        <% t.popular.forEach(slug => { const s = svcBySlug[slug]; %>
+        <a class="combo-card" href="/service-areas/<%= t.slug %>/<%= s.slug %>"><%- include('partials/svc-icon', { name: s.icon }) %><b><%= s.name %> in <%= t.name %></b><span><%= s.short %></span></a>
+        <% }) %>
+      </div>
+      <h2>All services in <%= t.name %></h2>
+      <ul class="checks two"><% services.forEach(s => { %><li><a href="/services/<%= s.slug %>"><%= s.name %></a></li><% }) %></ul>
+      <h2>Neighborhoods &amp; villages</h2>
+      <div class="pill-row"><% t.villages.forEach(v => { %><span class="pill"><%= v %></span><% }) %></div>
+    </article>
+    <aside class="side">
+      <div class="side-card sticky">
+        <p class="hc-title">Free estimate in <%= t.name %></p>
+        <p class="hc-sub">We’ll come see the property and give you a clear, written price.</p>
+        <%- include('partials/lead-form', { compact: true, preTown: t.slug }) %>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="eyebrow">Our work</p><h2>Projects like yours near <%= t.name %></h2></div><a class="btn btn-outline" href="/gallery">Full gallery</a></div>
+    <div class="photo-grid three" data-gallery>
+      <% t.gallery.forEach(k => { const im = img(k); %><button class="p-item reveal" data-full="<%= im.src %>" data-cap="<%= im.alt %>"><%- include('partials/img', { k, sizes: '(max-width: 760px) 100vw, 33vw' }) %></button><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <div class="sec-head center reveal"><p class="eyebrow">FAQ</p><h2>Landscaping in <%= t.name %>: common questions</h2></div>
+    <%- include('partials/faq', { faqs: t.faqs.concat(homeFaqs.slice(1, 3)) }) %>
+    <p class="nearby">Also serving nearby: <% towns.filter(x => x.slug !== t.slug).forEach((x, i, a) => { %><a href="/service-areas/<%= x.slug %>"><%= x.name %></a><%= i < a.length - 1 ? ' · ' : '' %><% }) %></p>
+  </div>
+</section>
+
+<%- include('partials/reviews') %>
+<%- include('partials/cta', { ctaTitle: 'Planning a project in ' + t.name + '?', ctaQuery: '?town=' + t.slug }) %>
+<%- include('partials/footer') %>

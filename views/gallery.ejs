@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: 'paver-patio-fire-pit-overhead-deck', small: true, eyebrow: 'Our work', h1: 'Real projects. <em>Real</em> Cape Cod yards.', sub: 'Every photo below is a Curran Landscaping job. Tap any photo to see it full size.' }) %>
+<section class="section">
+  <div class="wrap">
+    <% const filters = [['all','All work'],['patio','Patios'],['firepit','Fire pits'],['walkway','Walkways'],['steps','Granite steps'],['edging','Edging & borders'],['sod','Sod & lawns'],['grading','Grading'],['beds','Planting & beds'],['crew','Crew & equipment']]; %>
+    <div class="filters" role="tablist"><% filters.forEach(([k, l], i) => { %><button class="filter<%= i === 0 ? ' on' : '' %>" data-filter="<%= k %>"><%= l %></button><% }) %></div>
+    <div class="masonry" data-gallery>
+      <% images.real.filter(i => i.key !== 'owner-david-curran').forEach(im => { %>
+      <button class="g-item" data-tags="<%= im.tags.join(' ') %>" data-full="<%= im.src %>" data-cap="<%= im.alt %>"><%- include('partials/img', { k: im.key, sizes: '(max-width: 760px) 50vw, 33vw' }) %><span class="m-cap"><%= im.alt %></span></button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

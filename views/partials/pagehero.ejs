@@ -1,0 +1,13 @@
+<section class="page-hero<%= typeof small !== 'undefined' && small ? ' small' : '' %>">
+  <div class="ph-media"><%- include('img', { k: heroKey, sizes: '100vw', eager: true }) %></div>
+  <div class="wrap ph-in">
+    <%- include('crumbs') %>
+    <% if (typeof eyebrow !== 'undefined') { %><p class="eyebrow light"><%= eyebrow %></p><% } %>
+    <h1><%- h1 %></h1>
+    <% if (typeof sub !== 'undefined') { %><p class="ph-sub"><%= sub %></p><% } %>
+    <div class="btn-row">
+      <a class="btn btn-lime" href="/contact<%= typeof q !== 'undefined' ? q : '' %>">Get a free estimate</a>
+      <a class="btn btn-ghost" href="<%= site.phoneHref %>">Call <%= site.phone %></a>
+    </div>
+  </div>
+</section>

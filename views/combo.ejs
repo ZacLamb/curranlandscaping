@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<%- include('partials/pagehero', { heroKey: s.hero, eyebrow: t.name + ', MA · ' + s.group, h1: s.name + ' in <em>' + t.name + ', MA</em>', sub: s.short, q: '?service=' + s.slug + '&town=' + t.slug }) %>
+
+<section class="section">
+  <div class="wrap content-grid">
+    <article class="prose reveal">
+      <p class="lead"><%= s.lead %></p>
+      <p><%= t.intro %></p>
+      <h2><%= s.name %> for <%= t.name %> properties</h2>
+      <p><%= s.body[0] %></p>
+      <p><%= t.local[0] %></p>
+      <p><%= s.body[1] %></p>
+      <h2>What’s included</h2>
+      <ul class="checks two"><% s.includes.forEach(x => { %><li><%= x %></li><% }) %></ul>
+      <h2>Serving all of <%= t.name %></h2>
+      <p>We work throughout <%= t.name %>, including <%= t.villages.join(', ') %>. <%= t.local[1] %></p>
+      <div class="photo-grid three in-prose" data-gallery>
+        <% s.gallery.slice(0, 3).forEach(k => { const im = img(k); %><button class="p-item" data-full="<%= im.src %>" data-cap="<%= im.alt %>"><%- include('partials/img', { k, sizes: '(max-width: 760px) 100vw, 22vw' }) %></button><% }) %>
+      </div>
+      <h2>Questions about <%= s.name.toLowerCase() %> in <%= t.name %></h2>
+      <%- include('partials/faq', { faqs: s.faqs.slice(0, 3).concat([t.faqs[0]]) }) %>
+    </article>
+    <aside class="side">
+      <div class="side-card sticky">
+        <p class="hc-title"><%= s.name %> estimate · <%= t.name %></p>
+        <p class="hc-sub">Free, no-obligation, on-site.</p>
+        <%- include('partials/lead-form', { compact: true, preService: s.slug, preTown: t.slug }) %>
+        <p class="foot-h" style="margin-top:22px">More in <%= t.name %></p>
+        <% t.popular.filter(x => x !== s.slug).forEach(x => { const o = svcBySlug[x]; %><a class="rel-link" href="/service-areas/<%= t.slug %>/<%= o.slug %>"><%= o.name %> in <%= t.name %> →</a><% }) %>
+        <a class="rel-link" href="/service-areas/<%= t.slug %>">All landscaping in <%= t.name %> →</a>
+        <a class="rel-link" href="/services/<%= s.slug %>"><%= s.name %> overview →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+<%- include('partials/reviews') %>
+<%- include('partials/cta', { ctaTitle: s.name + ' in ' + t.name + '? Let’s talk.', ctaQuery: '?service=' + s.slug + '&town=' + t.slug }) %>
+<%- include('partials/footer') %>
