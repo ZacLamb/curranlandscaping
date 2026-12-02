@@ -345,7 +345,7 @@ p { margin: 0 0 1.1em; text-wrap: pretty; }
 .chip input:checked + span::before { content: '✓ '; color: var(--lime); }
 .chip input:focus-visible + span { outline: 3px solid var(--lime); outline-offset: 2px; }
 .lead-form.compact .chip span { padding: 6px 11px; font-size: .78rem; }
-.lead-form.compact .chips { max-height: 112px; overflow: auto; }
+.lead-form.compact .chips { max-height: 158px; overflow: auto; padding-right: 4px; }
 .fine { font-size: .8rem; color: var(--muted); margin: 0; text-align: center; }
 .fine a { font-weight: 800; color: var(--ink); }
 .form-msg { margin: 0; font-weight: 700; font-size: .9rem; }
