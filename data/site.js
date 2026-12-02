@@ -1,7 +1,7 @@
 module.exports = {
   name: 'Curran Landscaping LLC',
   short: 'Curran Landscaping',
-  url: process.env.SITE_URL || 'https://curranlandscapingllc.com',
+  url: process.env.SITE_URL || 'https://www.curranlandscapingllc.com',
   phone: '(508) 317-0362',
   phoneHref: 'tel:+15083170362',
   sms: 'sms:+15083170362',

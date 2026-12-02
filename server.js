@@ -19,8 +19,10 @@ app.use(express.json({ limit: '100kb' }));
 
 // Canonical host (no www) + strip trailing slashes
 app.use((req, res, next) => {
-  const host = req.headers.host || '';
-  if (process.env.NODE_ENV === 'production' && host.startsWith('www.')) return res.redirect(301, site.url + req.originalUrl);
+  const host = (req.headers.host || '').toLowerCase();
+  const canon = new URL(site.url).host;
+  // Send any custom-domain variant (apex/www) to the canonical host; leave *.railway.app alone for testing
+  if (process.env.NODE_ENV === 'production' && host !== canon && host.endsWith('curranlandscapingllc.com')) return res.redirect(301, site.url + req.originalUrl);
   if (req.path.length > 1 && req.path.endsWith('/')) return res.redirect(301, req.path.slice(0, -1) + req.url.slice(req.path.length));
   next();
 });
